@@ -1,0 +1,64 @@
+def get_valid_score(team_name):
+    """Ask for a team's score and validate input as non_negative integer or 'Game over'."""
+    while True:
+        score = input(f"Enter {team_name} score: ")
+        if score == "Game over":
+            return score #signal to end the game
+        try:
+            score_int = int(score)
+            if score_int < 0:
+                print("Score must be a non_negative integer. Try again")
+            else:
+                return score_int
+        except ValueError:
+            print("Invalid input. Please enter a non_negative integer or 'Game over'.")
+# welcome section
+print("Welcome to the live Score Tracker!")
+
+team1 = input("Enter Team 1 name: ")
+team2 = input("Enter Team 2 name: ")
+# input team names and max score
+while True:
+    max_score = input("Enter maximum score to win: ")
+    try:
+        max_score = int(max_score)
+        if max_score > 0:
+            break
+        else:
+            print("Maximum score must be a positive integer. Try again.")
+    except ValueError:
+        print("Invalid input. Please enter a positive integer.")
+# validate max score as positive integer
+print("--- Game started! ---")
+# main game loop
+score1 = 0
+score2 = 0
+
+while True:
+    val1 = get_valid_score(team1)
+    if val1 == "Game over":
+        break
+    score1 = val1
+    
+    val2 = get_valid_score(team2)
+    if val2 == "Game over":
+        break
+    score2 = val2
+
+    print(f"Current Score | {team1}: {score1} | {team2}: {score2}")
+# check for winning condition
+    if score1 >= max_score or score2 >= max_score:
+        break
+# final score display
+print("########### FINAL SCORE ###########")
+print(f"{team1}: {score1} | {team2}: {score2}")
+
+if score1>= max_score and score2 >= max_score:
+    print("It's a tie!")
+elif score1 >= max_score:
+    print(f"Winner: {team1} 🏆")
+elif score2 >= max_score:
+    print(f"Winner: {team2} 🏆")
+else:
+    print("Game ended before a winner was decided.")
+print("##################################")
